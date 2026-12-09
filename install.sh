@@ -49,10 +49,9 @@ echo "[2/6] Configuring Snapper..."
 sudo restorecon -RFv /.snapshots
 sudo restorecon -RFv /home/.snapshots
 
-# Set permissions for current user
-REAL_USER=${SUDO_USER:-$USER}
-sudo snapper -c root set-config ALLOW_USERS=$REAL_USER SYNC_ACL=yes
-sudo snapper -c home set-config ALLOW_USERS=$REAL_USER SYNC_ACL=yes
+# Set Snapper permissions for any user with the administrator permission
+sudo snapper -c root set-config ALLOW_GROUPS=wheel SYNC_ACL=yes
+sudo snapper -c home set-config ALLOW_GROUPS=wheel SYNC_ACL=yes
 
 # Disable timeline snapshots for home
 sudo snapper -c home set-config TIMELINE_CREATE=no
